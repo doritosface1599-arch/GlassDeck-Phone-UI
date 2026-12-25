@@ -9,24 +9,24 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GlassDeck" />
-  <meta name="theme-color" content="#000000" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111'/><rect x='14' y='52' width='56' height='30' rx='10' fill='rgba(255,255,255,0.22)' stroke='rgba(255,255,255,0.55)' stroke-width='2'/><rect x='20' y='58' width='18' height='18' rx='4' fill='%2338bdf8'/><rect x='44' y='62' width='18' height='4' rx='2' fill='white'/><rect x='44' y='70' width='12' height='3' rx='1.5' fill='rgba(255,255,255,0.65)'/></svg>" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%230ea5e9'/><stop offset='100%' stop-color='%23111827'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><rect x='22' y='96' width='118' height='58' rx='18' fill='rgba(255,255,255,0.22)' stroke='rgba(255,255,255,0.55)' stroke-width='3'/><rect x='34' y='108' width='34' height='34' rx='8' fill='white' opacity='0.9'/><rect x='78' y='116' width='48' height='7' rx='3.5' fill='white'/><rect x='78' y='129' width='30' height='5' rx='2.5' fill='rgba(255,255,255,0.65)'/></svg>" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0b0f'/><rect x='14' y='50' width='68' height='34' rx='12' fill='rgba(255,255,255,0.2)' stroke='rgba(255,255,255,0.6)' stroke-width='2'/><rect x='21' y='57' width='20' height='20' rx='5' fill='rgba(255,255,255,0.3)'/><rect x='48' y='62' width='24' height='4' rx='2' fill='white'/><rect x='48' y='70' width='16' height='3' rx='1.5' fill='rgba(255,255,255,0.65)'/></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%231e293b'/><stop offset='50%' stop-color='%230f172a'/><stop offset='100%' stop-color='%23020617'/></linearGradient><linearGradient id='rim' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='white' stop-opacity='0.75'/><stop offset='100%' stop-color='white' stop-opacity='0.18'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><rect x='20' y='96' width='128' height='60' rx='20' fill='rgba(255,255,255,0.18)' stroke='url(%23rim)' stroke-width='2.5'/><rect x='32' y='108' width='36' height='36' rx='10' fill='rgba(255,255,255,0.28)'/><path d='M53 119v13a3 3 0 1 1-2-2.8V121l8-2v11a3 3 0 1 1-2-2.8v-6.2l-4 1z' fill='white'/><rect x='79' y='118' width='52' height='6.5' rx='3.25' fill='white'/><rect x='79' y='131' width='34' height='4.5' rx='2.25' fill='rgba(255,255,255,0.65)'/></svg>" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
     :root {
-      --glass-blur: 24px;
+      --glass-blur: 28px;
       --glass-tint: 0.14;
-      --glass-radius: 24px;
+      --glass-radius: 26px;
       --card-scale: 1;
       --photo-brightness: 0.85;
-      --safe-bottom: max(env(safe-area-inset-bottom, 0px), 20px);
-      --safe-left: max(env(safe-area-inset-left, 0px), 24px);
+      --safe-bottom: max(env(safe-area-inset-bottom, 0px), 18px);
+      --safe-left: max(env(safe-area-inset-left, 0px), 22px);
       --safe-right: max(env(safe-area-inset-right, 0px), 20px);
-      --safe-top: max(env(safe-area-inset-top, 0px), 20px);
+      --safe-top: max(env(safe-area-inset-top, 0px), 18px);
     }
 
     * {
@@ -45,7 +45,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #000;
+      background: #050507;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       color: #fff;
     }
@@ -55,8 +55,9 @@
       position: fixed;
       inset: 0;
       overflow: hidden;
-      background: #09090b;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #09090b 65%, #000 100%);
       z-index: 0;
+      cursor: pointer;
     }
 
     .slide-layer {
@@ -67,7 +68,7 @@
       object-fit: cover;
       opacity: 0;
       filter: brightness(var(--photo-brightness));
-      transition: opacity 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.3s ease;
+      transition: opacity 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.3s ease;
       transform: scale(1);
       will-change: opacity, transform;
     }
@@ -77,48 +78,69 @@
     }
 
     .ken-burns .slide-layer.active {
-      animation: kenBurnsZoom 18s ease-out forwards;
+      animation: kenBurnsZoom 22s ease-out forwards;
     }
 
     @keyframes kenBurnsZoom {
       0% { transform: scale(1.0); }
-      100% { transform: scale(1.09); }
+      100% { transform: scale(1.085); }
     }
 
-    /* Subtle bottom-left vignette for extra readability without killing the photo */
+    /* Subtle bottom-left vignette for legibility over bright photos */
     .vignette-overlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background: radial-gradient(ellipse at 12% 88%, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 58%),
-                  linear-gradient(to top, rgba(0,0,0,0.22) 0%, transparent 28%);
+      background:
+        radial-gradient(ellipse at 14% 90%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 56%),
+        linear-gradient(to top, rgba(0, 0, 0, 0.24) 0%, transparent 28%);
     }
 
-    /* Authentic iOS Liquid Glass Surface */
+    /* Authentic iOS 26 Liquid Glass Surface */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, calc(var(--glass-tint) + 0.07)) 0%,
-        rgba(255, 255, 255, var(--glass-tint)) 55%,
-        rgba(255, 255, 255, calc(var(--glass-tint) * 0.65)) 100%
+        rgba(255, 255, 255, calc(var(--glass-tint) + 0.08)) 0%,
+        rgba(255, 255, 255, var(--glass-tint)) 52%,
+        rgba(255, 255, 255, calc(var(--glass-tint) * 0.55)) 100%
       );
-      backdrop-filter: blur(var(--glass-blur)) saturate(185%) contrast(105%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%) contrast(105%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(190%) contrast(106%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(190%) contrast(106%);
       border-radius: var(--glass-radius);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-top-color: rgba(255, 255, 255, 0.52);
-      border-left-color: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.42),
-        0 4px 14px rgba(0, 0, 0, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+        0 24px 56px rgba(0, 0, 0, 0.48),
+        0 6px 18px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.58),
+        inset 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.08);
       overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
 
-    /* Subtle specular sheen across the top of the glass */
+    /* Diagonal specular rim gradient border */
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(255, 255, 255, 0.18) 38%,
+        rgba(255, 255, 255, 0.04) 68%,
+        rgba(255, 255, 255, 0.26) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    /* Soft inner top highlight / specular sheen */
     .liquid-glass::before {
       content: "";
       position: absolute;
@@ -126,10 +148,10 @@
       border-radius: inherit;
       pointer-events: none;
       background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.04) 36%,
-        rgba(255, 255, 255, 0) 100%
+        175deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.05) 34%,
+        rgba(255, 255, 255, 0) 60%
       );
     }
 
@@ -141,8 +163,8 @@
       z-index: 20;
       transform-origin: bottom left;
       transform: scale(var(--card-scale));
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      max-width: min(410px, calc(100vw - var(--safe-left) - var(--safe-right)));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: min(400px, calc(100vw - var(--safe-left) - var(--safe-right)));
     }
 
     #now-playing-card {
@@ -150,9 +172,25 @@
       align-items: center;
       gap: 14px;
       padding: 12px 16px 12px 12px;
-      min-width: 290px;
-      width: 340px;
+      min-width: 280px;
+      width: 344px;
       max-width: 100%;
+    }
+
+    /* Album Art Tile */
+    .art-tile {
+      position: relative;
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Animated Equalizer Bars */
@@ -160,35 +198,48 @@
       display: flex;
       align-items: flex-end;
       gap: 2.5px;
-      height: 15px;
+      height: 13px;
       flex-shrink: 0;
     }
 
     .eq-bar {
       width: 3px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
       animation: eqBounce 1.15s ease-in-out infinite;
+      transform-origin: bottom;
+      transition: height 0.25s ease, opacity 0.25s ease;
     }
 
-    .eq-bar:nth-child(1) { height: 45%; animation-delay: -0.2s; }
-    .eq-bar:nth-child(2) { height: 95%; animation-delay: -0.55s; }
-    .eq-bar:nth-child(3) { height: 60%; animation-delay: -0.85s; }
-    .eq-bar:nth-child(4) { height: 80%; animation-delay: -0.35s; }
+    .eq-bar:nth-child(1) { height: 50%; animation-delay: -0.2s; }
+    .eq-bar:nth-child(2) { height: 100%; animation-delay: -0.55s; }
+    .eq-bar:nth-child(3) { height: 65%; animation-delay: -0.85s; }
+    .eq-bar:nth-child(4) { height: 85%; animation-delay: -0.35s; }
 
+    .idle-state .eq-bar,
     .paused .eq-bar {
-      animation-play-state: paused;
-      height: 25% !important;
-      opacity: 0.45;
+      animation: none;
+      height: 3px !important;
+      opacity: 0.4;
+      box-shadow: none;
     }
 
     @keyframes eqBounce {
-      0%, 100% { transform: scaleY(0.32); }
+      0%, 100% { transform: scaleY(0.3); }
       50% { transform: scaleY(1); }
     }
 
-    /* Top-Right Floating Controls (Auto-hide when idle) */
+    /* Subtle track text fade transition */
+    .track-fade {
+      transition: opacity 0.28s ease;
+    }
+
+    .track-fade.updating {
+      opacity: 0.25;
+    }
+
+    /* Top-Right Floating Controls */
     #hud-controls {
       position: fixed;
       top: var(--safe-top);
@@ -197,17 +248,17 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     #hud-controls.idle {
-      opacity: 0.18;
-      transform: translateY(-2px);
+      opacity: 0.16;
     }
 
-    #hud-controls.hidden-hud {
-      opacity: 0;
-      pointer-events: none;
+    #hud-controls.zen-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-6px);
     }
 
     .hud-btn {
@@ -218,18 +269,18 @@
       align-items: center;
       justify-content: center;
       color: rgba(255, 255, 255, 0.92);
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.42);
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.16s ease, background 0.2s ease;
     }
 
     .hud-btn:active {
       transform: scale(0.92);
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     /* Slide-over Glass Control Drawer */
@@ -253,23 +304,23 @@
       top: var(--safe-top);
       right: var(--safe-right);
       bottom: var(--safe-bottom);
-      width: min(370px, calc(100vw - 24px));
+      width: min(374px, calc(100vw - 24px));
       z-index: 50;
-      transform: translateX(calc(100% + 40px));
+      transform: translateX(calc(100% + 44px));
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       background: linear-gradient(
         160deg,
-        rgba(24, 24, 28, 0.68) 0%,
-        rgba(14, 14, 18, 0.78) 100%
+        rgba(24, 24, 29, 0.72) 0%,
+        rgba(12, 12, 16, 0.82) 100%
       );
-      backdrop-filter: blur(36px) saturate(190%);
-      -webkit-backdrop-filter: blur(36px) saturate(190%);
+      backdrop-filter: blur(36px) saturate(195%);
+      -webkit-backdrop-filter: blur(36px) saturate(195%);
       border-radius: 26px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-top-color: rgba(255, 255, 255, 0.42);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+      box-shadow: 0 30px 72px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
 
@@ -309,12 +360,31 @@
       cursor: pointer;
     }
 
+    /* Bottom-edge progress bar */
+    #card-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: opacity 0.25s ease;
+    }
+
+    #card-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.55), rgba(255,255,255,0.96));
+      border-radius: 99px;
+      transition: width 0.5s linear;
+    }
+
     /* Subtle Toast Message */
     #toast {
       position: fixed;
       top: var(--safe-top);
       left: 50%;
-      transform: translateX(-50%) translateY(-16px);
+      transform: translateX(-50%) translateY(-14px);
       z-index: 60;
       opacity: 0;
       pointer-events: none;
@@ -325,85 +395,58 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    /* Progress bar along bottom edge of card */
-    #card-progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.12);
-      transition: opacity 0.2s ease;
-    }
-
-    #card-progress-fill {
-      height: 100%;
-      width: 34%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.95));
-      border-radius: 99px;
-      transition: width 0.5s linear;
-    }
   </style>
 </head>
 <body>
 
   <!-- Full-Screen Background Slideshow -->
-  <div id="slideshow-container" class="ken-burns" aria-label="Background photo slideshow">
-    <img id="slide-a" class="slide-layer active" alt="Background slide" />
-    <img id="slide-b" class="slide-layer" alt="Background slide" />
+  <div id="slideshow-container" class="ken-burns" aria-label="Background photo slideshow — tap to toggle Zen Mode">
+    <img id="slide-a" class="slide-layer active" alt="Background scenery" />
+    <img id="slide-b" class="slide-layer" alt="Background scenery" />
   </div>
   <div class="vignette-overlay"></div>
 
-  <!-- Toast Notification (replaces alert) -->
-  <div id="toast" class="px-4 py-2 rounded-full text-xs font-medium text-white/95 bg-black/60 backdrop-blur-xl border border-white/20 shadow-xl">
+  <!-- Toast Notification -->
+  <div id="toast" class="px-4 py-2 rounded-full text-xs font-medium text-white/95 bg-black/65 backdrop-blur-xl border border-white/20 shadow-xl">
     Saved
   </div>
 
   <!-- Bottom-Left Floating Liquid Glass Now-Playing Card -->
   <div id="player-anchor">
-    <div id="now-playing-card" class="liquid-glass">
-      <!-- Album Art Thumbnail -->
-      <div class="relative flex-shrink-0 w-14 h-14 rounded-2xl overflow-hidden shadow-lg border border-white/25 bg-white/10">
-        <img id="card-art" class="w-full h-full object-cover" alt="Album Art" />
+    <div id="now-playing-card" class="liquid-glass idle-state">
+      <!-- Album Art / Frosted Music Note Tile -->
+      <div class="art-tile">
+        <img id="card-art" class="w-full h-full object-cover hidden" alt="Album Art" />
+        <svg id="card-art-fallback" class="w-6 h-6 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
       </div>
 
       <!-- Track Meta -->
-      <div class="flex-1 min-w-0 pr-1">
-        <div class="flex items-center gap-2">
-          <div id="card-title" class="text-[15px] font-semibold tracking-tight text-white truncate drop-shadow-sm">
-            Midnight City
-          </div>
+      <div class="flex-1 min-w-0 pr-1 track-fade" id="card-meta">
+        <div id="card-title" class="text-[15.5px] font-semibold tracking-tight text-white truncate leading-snug drop-shadow-sm">
+          Unknown
         </div>
-        <div id="card-artist" class="text-[13px] font-medium text-white/75 truncate mt-0.5">
-          M83
+        <div id="card-artist" class="text-[13px] font-medium text-white/72 truncate leading-snug">
+          Nothing Playing
         </div>
-        <div class="flex items-center gap-1.5 mt-1">
+        <div class="flex items-center gap-1.5 mt-1.5">
           <div id="card-eq" class="eq-bars" aria-hidden="true">
             <span class="eq-bar"></span>
             <span class="eq-bar"></span>
             <span class="eq-bar"></span>
             <span class="eq-bar"></span>
           </div>
-          <span id="card-status" class="text-[10px] font-semibold uppercase tracking-wider text-white/65">
-            Playing
+          <span id="card-status" class="text-[10px] font-semibold uppercase tracking-wider text-white/60">
+            Idle
           </span>
         </div>
       </div>
 
-      <!-- Play / Pause Toggle -->
-      <button id="card-play-btn" class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center bg-white/15 hover:bg-white/25 active:scale-90 border border-white/25 transition" aria-label="Play or Pause">
-        <svg id="icon-pause" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-          <rect x="6" y="4" width="4" height="16" rx="1.5"></rect>
-          <rect x="14" y="4" width="4" height="16" rx="1.5"></rect>
-        </svg>
-        <svg id="icon-play" class="w-4 h-4 text-white hidden ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path>
-        </svg>
-      </button>
-
       <!-- Bottom-Edge Progress Bar -->
-      <div id="card-progress-track">
+      <div id="card-progress-track" style="opacity: 0;">
         <div id="card-progress-fill"></div>
       </div>
     </div>
@@ -411,15 +454,8 @@
 
   <!-- Minimal Top-Right Controls -->
   <div id="hud-controls" class="idle">
-    <button id="quick-next-photo" class="hud-btn" title="Next Photo" aria-label="Next Photo">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="4" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <path d="m21 15-5-5L5 21" />
-      </svg>
-    </button>
     <button id="open-drawer-btn" class="hud-btn" title="Settings" aria-label="Open Settings">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
@@ -435,7 +471,7 @@
     <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 flex-shrink-0">
       <div>
         <h1 class="text-base font-semibold tracking-tight text-white">GlassDeck</h1>
-        <p class="text-[11px] text-white/55">Landscape Liquid Glass Display</p>
+        <p class="text-[11px] text-white/50">Tap background for Zen Mode</p>
       </div>
       <button id="close-drawer-btn" class="w-8 h-8 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 text-white/85 transition" aria-label="Close Settings">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -446,25 +482,97 @@
 
     <!-- Drawer Tabs -->
     <div class="flex gap-1.5 px-4 pt-3 pb-2 flex-shrink-0">
-      <button data-tab="photos" class="tab-btn flex-1 py-1.5 rounded-xl text-xs font-medium bg-white/20 text-white transition">Photos</button>
-      <button data-tab="music" class="tab-btn flex-1 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-white/65 hover:text-white transition">Music</button>
+      <button data-tab="music" class="tab-btn flex-1 py-1.5 rounded-xl text-xs font-medium bg-white/20 text-white transition">Music</button>
+      <button data-tab="photos" class="tab-btn flex-1 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-white/65 hover:text-white transition">Photos</button>
       <button data-tab="glass" class="tab-btn flex-1 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-white/65 hover:text-white transition">Glass</button>
     </div>
 
     <!-- Drawer Scrollable Body -->
     <div class="drawer-scroll flex-1 px-4 pb-6 pt-2 space-y-4">
 
-      <!-- TAB 1: PHOTOS -->
-      <section id="tab-photos" class="space-y-4">
+      <!-- TAB 1: MUSIC (SPOTIFY PKCE + DIAGNOSTICS + MANUAL OVERRIDE) -->
+      <section id="tab-music" class="space-y-4">
         <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-white/90">Background Photos</span>
-            <span id="photo-count-badge" class="text-[11px] text-white/55">5 loaded</span>
+            <span class="text-xs font-semibold text-emerald-300">Spotify Connect (PKCE)</span>
+            <span id="spotify-status-pill" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/65">Disconnected</span>
+          </div>
+
+          <!-- Live Diagnostic Badge -->
+          <div id="diagnostic-box" class="p-2.5 rounded-xl bg-black/35 border border-white/10 text-[11px] leading-relaxed text-white/70">
+            <span class="font-semibold text-white/90">Status:</span>
+            <span id="diagnostic-text">Waiting to connect Spotify.</span>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-[10px] uppercase tracking-wider text-white/45">Client ID</label>
+            <input id="spotify-client-id" type="text" placeholder="Paste Spotify Client ID" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white placeholder-white/35 outline-none focus:border-emerald-400/50" />
+          </div>
+
+          <div class="space-y-1">
+            <label class="block text-[10px] uppercase tracking-wider text-white/45">Redirect URI (must match Dashboard)</label>
+            <input id="spotify-redirect-uri" type="text" readonly class="w-full px-3 py-1.5 rounded-xl bg-black/25 border border-white/10 text-[11px] text-white/65 outline-none" />
+          </div>
+
+          <button id="connect-spotify-btn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-semibold active:scale-[0.98] transition">
+            Connect Spotify
+          </button>
+
+          <div id="spotify-connected-actions" class="hidden grid grid-cols-2 gap-2">
+            <button id="refresh-spotify-btn" class="py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-medium border border-white/15 transition">
+              Refresh Now
+            </button>
+            <button id="disconnect-spotify-btn" class="py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-medium border border-red-400/25 transition">
+              Disconnect
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Manual Override for Apple Music / YouTube Music -->
+        <details class="p-3.5 rounded-2xl bg-white/5 border border-white/10 group">
+          <summary class="text-xs font-semibold text-white/85 cursor-pointer list-none flex items-center justify-between">
+            <span>Manual Override (Apple / YT Music)</span>
+            <span class="text-white/45 text-[10px] group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="space-y-2.5 mt-3 pt-2 border-t border-white/10">
+            <input id="manual-title" type="text" placeholder="Song title" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white placeholder-white/40 outline-none focus:border-white/40" />
+            <input id="manual-artist" type="text" placeholder="Artist name" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white placeholder-white/40 outline-none focus:border-white/40" />
+            <label class="flex items-center justify-between cursor-pointer py-0.5">
+              <span class="text-xs text-white/80">Show as Playing</span>
+              <input id="manual-playing-toggle" type="checkbox" checked class="w-4 h-4 accent-white rounded" />
+            </label>
+            <div class="flex gap-2">
+              <button id="apply-manual-btn" class="flex-1 py-2 rounded-xl bg-white text-black text-xs font-semibold hover:bg-white/90 transition">
+                Apply
+              </button>
+              <button id="clear-manual-btn" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 text-xs font-medium border border-white/10 transition">
+                Clear
+              </button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- TAB 2: PHOTOS -->
+      <section id="tab-photos" class="space-y-4 hidden">
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-white/90">Photo Library</span>
+            <span id="photo-count-badge" class="text-[11px] text-white/55">5 active</span>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block text-[10px] uppercase tracking-wider text-white/45">Source</label>
+            <select id="photo-source-select" class="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-xs text-white outline-none">
+              <option value="builtin">Built-in Scenery</option>
+              <option value="custom">Custom Photos Only</option>
+              <option value="both">Built-in + Custom</option>
+            </select>
           </div>
 
           <div class="flex gap-2">
             <label class="flex-1 cursor-pointer py-2.5 px-3 rounded-xl bg-white text-black text-xs font-semibold text-center hover:bg-white/90 active:scale-[0.98] transition">
-              + Add Photos
+              + Upload Photos
               <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
             </label>
             <button id="drawer-next-photo" class="py-2.5 px-3.5 rounded-xl bg-white/12 hover:bg-white/20 text-xs font-medium text-white border border-white/15 transition">
@@ -472,23 +580,30 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-4 gap-1.5 max-h-28 overflow-y-auto pt-1" id="photo-thumbs"></div>
-          <button id="reset-photos-btn" class="w-full py-1.5 text-[11px] text-white/50 hover:text-white/85 transition">
-            Reset to default gallery
-          </button>
+          <div id="custom-photos-wrap" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] uppercase tracking-wider text-white/45">Uploaded (tap × to remove)</span>
+              <button id="clear-custom-photos-btn" class="text-[10px] text-red-300/80 hover:text-red-200">Clear all</button>
+            </div>
+            <div id="photo-thumbs" class="grid grid-cols-4 gap-1.5 max-h-28 overflow-y-auto"></div>
+          </div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-white/85">Slideshow Interval</span>
-            <select id="interval-select" class="bg-black/40 border border-white/20 rounded-lg px-2 py-1 text-xs text-white outline-none">
-              <option value="5000">5 seconds</option>
-              <option value="8000" selected>8 seconds</option>
-              <option value="12000">12 seconds</option>
-              <option value="20000">20 seconds</option>
-              <option value="30000">30 seconds</option>
-              <option value="0">Pause (single photo)</option>
-            </select>
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-3.5">
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-white/85">Slideshow Interval</span>
+              <span id="val-interval" class="text-white/55">10s</span>
+            </div>
+            <input id="slider-interval" type="range" min="3" max="60" value="10" class="glass-slider" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-white/85">Background Brightness</span>
+              <span id="val-bright" class="text-white/55">85%</span>
+            </div>
+            <input id="slider-bright" type="range" min="30" max="115" value="85" class="glass-slider" />
           </div>
 
           <label class="flex items-center justify-between cursor-pointer">
@@ -503,58 +618,15 @@
         </div>
       </section>
 
-      <!-- TAB 2: MUSIC -->
-      <section id="tab-music" class="space-y-4 hidden">
-        <!-- Quick Sample Presets -->
-        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-          <span class="text-xs font-semibold text-white/90 block">Demo / Preset Tracks</span>
-          <div id="preset-tracks" class="grid grid-cols-1 gap-1.5"></div>
-        </div>
-
-        <!-- Manual Override (Great for Apple Music / YouTube Music) -->
-        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-          <span class="text-xs font-semibold text-white/90 block">Manual Track (Any App)</span>
-          <input id="manual-title" type="text" placeholder="Song title" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white placeholder-white/40 outline-none focus:border-white/40" />
-          <input id="manual-artist" type="text" placeholder="Artist name" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white placeholder-white/40 outline-none focus:border-white/40" />
-          <div class="flex gap-2">
-            <label class="flex-1 cursor-pointer py-2 px-3 rounded-xl bg-white/12 hover:bg-white/20 text-xs font-medium text-white text-center border border-white/15 transition">
-              Upload Cover
-              <input id="manual-art-input" type="file" accept="image/*" class="hidden" />
-            </label>
-            <button id="apply-manual-btn" class="flex-1 py-2 px-3 rounded-xl bg-white text-black text-xs font-semibold hover:bg-white/90 transition">
-              Update Card
-            </button>
-          </div>
-        </div>
-
-        <!-- Spotify Personal Free API (PKCE) -->
-        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-emerald-300">Spotify Connect (Free)</span>
-            <span id="spotify-status" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/60">Not linked</span>
-          </div>
-          <p class="text-[11px] leading-relaxed text-white/60">
-            Create a free app at <span class="text-white/85">developer.spotify.com</span>, add this page URL as your Redirect URI, and paste your Client ID below.
-          </p>
-          <input id="spotify-client-id" type="text" placeholder="Spotify Client ID" class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/15 text-xs text-white placeholder-white/40 outline-none focus:border-emerald-400/50" />
-          <button id="connect-spotify-btn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-semibold transition">
-            Connect Spotify (PKCE)
-          </button>
-          <button id="disconnect-spotify-btn" class="hidden w-full py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 text-xs font-medium transition">
-            Disconnect Spotify
-          </button>
-        </div>
-      </section>
-
-      <!-- TAB 3: GLASS -->
+      <!-- TAB 3: GLASS & DISPLAY -->
       <section id="tab-glass" class="space-y-4 hidden">
         <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-3.5">
           <div>
             <div class="flex justify-between text-xs mb-1.5">
               <span class="text-white/85">Glass Blur</span>
-              <span id="val-blur" class="text-white/55">24px</span>
+              <span id="val-blur" class="text-white/55">28px</span>
             </div>
-            <input id="slider-blur" type="range" min="4" max="48" value="24" class="glass-slider" />
+            <input id="slider-blur" type="range" min="4" max="48" value="28" class="glass-slider" />
           </div>
 
           <div>
@@ -568,9 +640,9 @@
           <div>
             <div class="flex justify-between text-xs mb-1.5">
               <span class="text-white/85">Corner Radius</span>
-              <span id="val-radius" class="text-white/55">24px</span>
+              <span id="val-radius" class="text-white/55">26px</span>
             </div>
-            <input id="slider-radius" type="range" min="10" max="36" value="24" class="glass-slider" />
+            <input id="slider-radius" type="range" min="12" max="36" value="26" class="glass-slider" />
           </div>
 
           <div>
@@ -581,34 +653,31 @@
             <input id="slider-scale" type="range" min="75" max="135" value="100" class="glass-slider" />
           </div>
 
-          <div>
-            <div class="flex justify-between text-xs mb-1.5">
-              <span class="text-white/85">Photo Brightness</span>
-              <span id="val-bright" class="text-white/55">85%</span>
-            </div>
-            <input id="slider-bright" type="range" min="35" max="115" value="85" class="glass-slider" />
-          </div>
-
           <label class="flex items-center justify-between cursor-pointer pt-1">
             <span class="text-xs font-medium text-white/85">Show Progress Bar</span>
             <input id="progress-toggle" type="checkbox" checked class="w-4 h-4 accent-white rounded" />
           </label>
+
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="text-xs font-medium text-white/85">Keep Screen Awake</span>
+            <input id="wakelock-toggle" type="checkbox" class="w-4 h-4 accent-white rounded" />
+          </label>
         </div>
 
         <button id="reset-glass-btn" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-white/85 transition">
-          Reset Glass Defaults
+          Reset Defaults
         </button>
 
         <p class="text-[11px] text-center text-white/45 px-2 leading-relaxed">
-          Tip: On iPhone Safari, tap <strong>Share → Add to Home Screen</strong> to launch GlassDeck full-screen in landscape.
+          Install on iPhone: Safari → <strong>Share → Add to Home Screen</strong>.
         </p>
       </section>
     </div>
   </aside>
 
   <script>
-    // --- Default High-Res Atmospheric Landscape Photos ---
-    const DEFAULT_PHOTOS = [
+    // --- Built-in Atmospheric Scenery Wallpapers ---
+    const BUILTIN_PHOTOS = [
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85",
       "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=85",
       "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=85",
@@ -616,44 +685,44 @@
       "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1920&q=85"
     ];
 
-    // --- Preset Demo Tracks ---
-    const PRESET_TRACKS = [
-      {
-        title: "Midnight City",
-        artist: "M83",
-        art: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80"
-      },
-      {
-        title: "After Hours",
-        artist: "The Weeknd",
-        art: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=400&q=80"
-      },
-      {
-        title: "Nightcall",
-        artist: "Kavinsky",
-        art: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=400&q=80"
-      },
-      {
-        title: "Resonance",
-        artist: "HOME",
-        art: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=400&q=80"
-      }
-    ];
+    const STORAGE_KEYS = {
+      settings: 'glassdeck_settings_v2',
+      clientId: 'glassdeck_spotify_client_id',
+      verifier: 'glassdeck_spotify_verifier',
+      token: 'glassdeck_spotify_token',
+      refreshToken: 'glassdeck_spotify_refresh_token',
+      expiry: 'glassdeck_spotify_expiry'
+    };
+
+    const DEFAULT_SETTINGS = {
+      blur: 28,
+      tint: 14,
+      radius: 26,
+      scale: 100,
+      brightness: 85,
+      intervalSec: 10,
+      shuffle: true,
+      kenBurns: true,
+      showProgress: true,
+      photoSource: 'builtin'
+    };
 
     // --- App State ---
-    let photos = [...DEFAULT_PHOTOS];
+    let settings = { ...DEFAULT_SETTINGS };
+    let customPhotos = [];
     let currentPhotoIdx = 0;
     let activeLayer = 'a';
-    let slideIntervalMs = 8000;
     let slideTimer = null;
-    let shuffleEnabled = true;
-    let isPlaying = true;
-    let progressPct = 34;
-    let manualArtDataUrl = null;
     let hudIdleTimer = null;
+    let zenMode = false;
     let spotifyPollTimer = null;
+    let manualOverrideActive = false;
+    let wakeLockSentinel = null;
+    let lastTrackKey = '';
+    let hasProgress = false;
 
     // --- DOM References ---
+    const root = document.documentElement;
     const slideA = document.getElementById('slide-a');
     const slideB = document.getElementById('slide-b');
     const slideshowContainer = document.getElementById('slideshow-container');
@@ -661,55 +730,171 @@
     const drawer = document.getElementById('control-drawer');
     const drawerBackdrop = document.getElementById('drawer-backdrop');
     const nowPlayingCard = document.getElementById('now-playing-card');
+    const cardMeta = document.getElementById('card-meta');
     const cardArt = document.getElementById('card-art');
+    const cardArtFallback = document.getElementById('card-art-fallback');
     const cardTitle = document.getElementById('card-title');
     const cardArtist = document.getElementById('card-artist');
     const cardStatus = document.getElementById('card-status');
     const cardProgressTrack = document.getElementById('card-progress-track');
     const cardProgressFill = document.getElementById('card-progress-fill');
-    const iconPause = document.getElementById('icon-pause');
-    const iconPlay = document.getElementById('icon-play');
+    const spotifyStatusPill = document.getElementById('spotify-status-pill');
+    const diagnosticText = document.getElementById('diagnostic-text');
+    const connectedActions = document.getElementById('spotify-connected-actions');
+    const connectBtn = document.getElementById('connect-spotify-btn');
     const toastEl = document.getElementById('toast');
 
-    // --- Utility: Toast ---
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       setTimeout(() => toastEl.classList.remove('show'), 2200);
     }
 
-    // --- Slideshow Logic ---
+    function setDiagnostic(msg, pillText, pillTone = 'neutral') {
+      diagnosticText.textContent = msg;
+      if (pillText) spotifyStatusPill.textContent = pillText;
+      const tones = {
+        ok: 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/30',
+        warn: 'bg-amber-500/25 text-amber-200 border border-amber-400/30',
+        err: 'bg-red-500/25 text-red-200 border border-red-400/30',
+        neutral: 'bg-white/10 text-white/65 border border-white/10'
+      };
+      spotifyStatusPill.className = `text-[10px] font-medium px-2 py-0.5 rounded-full ${tones[pillTone] || tones.neutral}`;
+    }
+
+    // --- Settings Persistence ---
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.settings);
+        if (raw) settings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+      } catch (e) {}
+    }
+
+    function applySettingsToUI() {
+      root.style.setProperty('--glass-blur', `${settings.blur}px`);
+      root.style.setProperty('--glass-tint', (settings.tint / 100).toFixed(2));
+      root.style.setProperty('--glass-radius', `${settings.radius}px`);
+      root.style.setProperty('--card-scale', (settings.scale / 100).toFixed(2));
+      root.style.setProperty('--photo-brightness', (settings.brightness / 100).toFixed(2));
+
+      document.getElementById('slider-blur').value = settings.blur;
+      document.getElementById('val-blur').textContent = `${settings.blur}px`;
+      document.getElementById('slider-tint').value = settings.tint;
+      document.getElementById('val-tint').textContent = `${settings.tint}%`;
+      document.getElementById('slider-radius').value = settings.radius;
+      document.getElementById('val-radius').textContent = `${settings.radius}px`;
+      document.getElementById('slider-scale').value = settings.scale;
+      document.getElementById('val-scale').textContent = `${(settings.scale / 100).toFixed(2)}×`;
+      document.getElementById('slider-bright').value = settings.brightness;
+      document.getElementById('val-bright').textContent = `${settings.brightness}%`;
+      document.getElementById('slider-interval').value = settings.intervalSec;
+      document.getElementById('val-interval').textContent = `${settings.intervalSec}s`;
+
+      document.getElementById('shuffle-toggle').checked = settings.shuffle;
+      document.getElementById('kenburns-toggle').checked = settings.kenBurns;
+      document.getElementById('progress-toggle').checked = settings.showProgress;
+      document.getElementById('photo-source-select').value = settings.photoSource;
+
+      slideshowContainer.classList.toggle('ken-burns', settings.kenBurns);
+      cardProgressTrack.style.opacity = settings.showProgress && hasProgress ? '1' : '0';
+    }
+
+    // --- Now-Playing Card Rendering ---
+    function setIdleCard() {
+      hasProgress = false;
+      cardProgressTrack.style.opacity = '0';
+      cardProgressFill.style.width = '0%';
+      updateCardContent({
+        title: 'Unknown',
+        artist: 'Nothing Playing',
+        art: null,
+        isPlaying: false,
+        statusLabel: 'Idle',
+        isIdle: true
+      });
+    }
+
+    function updateCardContent({ title, artist, art, isPlaying, statusLabel, isIdle = false, progressPct = null }) {
+      const key = `${title}|${artist}|${art || ''}`;
+      const apply = () => {
+        cardTitle.textContent = title || 'Unknown';
+        cardArtist.textContent = artist || 'Nothing Playing';
+        if (art) {
+          cardArt.src = art;
+          cardArt.classList.remove('hidden');
+          cardArtFallback.classList.add('hidden');
+        } else {
+          cardArt.classList.add('hidden');
+          cardArtFallback.classList.remove('hidden');
+        }
+        nowPlayingCard.classList.toggle('idle-state', isIdle);
+        nowPlayingCard.classList.toggle('paused', !isIdle && !isPlaying);
+        cardStatus.textContent = statusLabel || (isPlaying ? 'Playing' : 'Paused');
+      };
+
+      if (key !== lastTrackKey) {
+        lastTrackKey = key;
+        cardMeta.classList.add('updating');
+        setTimeout(() => {
+          apply();
+          cardMeta.classList.remove('updating');
+        }, 160);
+      } else {
+        apply();
+      }
+
+      if (progressPct !== null && Number.isFinite(progressPct)) {
+        hasProgress = true;
+        cardProgressFill.style.width = `${Math.max(0, Math.min(100, progressPct)).toFixed(1)}%`;
+        cardProgressTrack.style.opacity = settings.showProgress ? '1' : '0';
+      } else if (isIdle) {
+        hasProgress = false;
+        cardProgressTrack.style.opacity = '0';
+      }
+    }
+
+    // --- Photo Slideshow ---
+    function getActivePhotos() {
+      if (settings.photoSource === 'custom') return customPhotos.length ? customPhotos : BUILTIN_PHOTOS;
+      if (settings.photoSource === 'both') return [...BUILTIN_PHOTOS, ...customPhotos];
+      return BUILTIN_PHOTOS;
+    }
+
     function showSlide(index) {
-      if (!photos.length) return;
-      currentPhotoIdx = (index + photos.length) % photos.length;
-      const src = photos[currentPhotoIdx];
+      const list = getActivePhotos();
+      if (!list.length) return;
+      currentPhotoIdx = (index + list.length) % list.length;
+      const src = list[currentPhotoIdx];
       const nextEl = activeLayer === 'a' ? slideB : slideA;
       const prevEl = activeLayer === 'a' ? slideA : slideB;
 
-      nextEl.src = src;
-      // Trigger crossfade once image is ready
       const activate = () => {
         nextEl.classList.remove('active');
-        void nextEl.offsetWidth; // reset Ken Burns animation
+        void nextEl.offsetWidth;
         nextEl.classList.add('active');
         prevEl.classList.remove('active');
         activeLayer = activeLayer === 'a' ? 'b' : 'a';
       };
 
-      if (nextEl.complete) {
-        activate();
-      } else {
-        nextEl.onload = activate;
-        nextEl.onerror = activate;
-      }
+      nextEl.onload = activate;
+      nextEl.onerror = activate;
+      nextEl.src = src;
+      if (nextEl.complete) activate();
     }
 
     function nextPhoto() {
-      if (photos.length <= 1) return;
-      if (shuffleEnabled) {
+      const list = getActivePhotos();
+      if (list.length <= 1) return;
+      if (settings.shuffle) {
         let nextIdx = currentPhotoIdx;
         while (nextIdx === currentPhotoIdx) {
-          nextIdx = Math.floor(Math.random() * photos.length);
+          nextIdx = Math.floor(Math.random() * list.length);
         }
         showSlide(nextIdx);
       } else {
@@ -719,95 +904,62 @@
 
     function restartSlideTimer() {
       if (slideTimer) clearInterval(slideTimer);
-      if (slideIntervalMs > 0) {
-        slideTimer = setInterval(nextPhoto, slideIntervalMs);
+      slideTimer = setInterval(nextPhoto, Math.max(3, settings.intervalSec) * 1000);
+    }
+
+    function renderPhotoUI() {
+      const activeList = getActivePhotos();
+      document.getElementById('photo-count-badge').textContent = `${activeList.length} active`;
+      const wrap = document.getElementById('custom-photos-wrap');
+      const thumbs = document.getElementById('photo-thumbs');
+      thumbs.innerHTML = '';
+
+      if (!customPhotos.length) {
+        wrap.classList.add('hidden');
+        return;
       }
-    }
-
-    function renderPhotoThumbs() {
-      const container = document.getElementById('photo-thumbs');
-      const badge = document.getElementById('photo-count-badge');
-      badge.textContent = `${photos.length} photo${photos.length === 1 ? '' : 's'}`;
-      container.innerHTML = '';
-
-      photos.forEach((src, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'relative aspect-video rounded-lg overflow-hidden border border-white/20 hover:border-white transition';
-        btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover" alt="Slide ${i + 1}" />`;
-        btn.onclick = () => {
-          showSlide(i);
-          restartSlideTimer();
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    // --- Track / Card Logic ---
-    function setTrack({ title, artist, art }) {
-      cardTitle.textContent = title || 'Untitled Track';
-      cardArtist.textContent = artist || 'Unknown Artist';
-      if (art) cardArt.src = art;
-    }
-
-    function setPlayingState(playing) {
-      isPlaying = playing;
-      nowPlayingCard.classList.toggle('paused', !playing);
-      cardStatus.textContent = playing ? 'Playing' : 'Paused';
-      iconPause.classList.toggle('hidden', !playing);
-      iconPlay.classList.toggle('hidden', playing);
-    }
-
-    function renderPresetTracks() {
-      const container = document.getElementById('preset-tracks');
-      container.innerHTML = '';
-      PRESET_TRACKS.forEach((t) => {
-        const btn = document.createElement('button');
-        btn.className = 'flex items-center gap-2.5 p-2 rounded-xl bg-black/25 hover:bg-white/15 border border-white/10 text-left transition';
-        btn.innerHTML = `
-          <img src="${t.art}" class="w-9 h-9 rounded-lg object-cover flex-shrink-0" alt="${t.title}" />
-          <div class="min-w-0">
-            <div class="text-xs font-semibold text-white truncate">${t.title}</div>
-            <div class="text-[11px] text-white/55 truncate">${t.artist}</div>
-          </div>
+      wrap.classList.remove('hidden');
+      customPhotos.forEach((url, i) => {
+        const div = document.createElement('div');
+        div.className = 'relative aspect-video rounded-lg overflow-hidden border border-white/20 group';
+        div.innerHTML = `
+          <img src="${url}" class="w-full h-full object-cover" alt="Custom ${i + 1}" />
+          <button class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/75 text-white text-[10px] leading-none flex items-center justify-center" aria-label="Remove">×</button>
         `;
-        btn.onclick = () => {
-          setTrack(t);
-          setPlayingState(true);
-          progressPct = 18;
-          cardProgressFill.style.width = `${progressPct}%`;
-          showToast(`Playing "${t.title}"`);
+        div.querySelector('button').onclick = (e) => {
+          e.stopPropagation();
+          customPhotos.splice(i, 1);
+          renderPhotoUI();
+          showSlide(0);
         };
-        container.appendChild(btn);
+        thumbs.appendChild(div);
       });
     }
 
-    // Smooth demo progress bar animation
-    setInterval(() => {
-      if (isPlaying && !spotifyPollTimer) {
-        progressPct = (progressPct + 0.35) % 100;
-        cardProgressFill.style.width = `${progressPct.toFixed(1)}%`;
-      }
-    }, 1000);
-
-    // --- HUD Idle Auto-Hide ---
+    // --- HUD Idle Auto-Fade & Zen Mode ---
     function wakeHud() {
+      if (zenMode) return;
       hudControls.classList.remove('idle');
       clearTimeout(hudIdleTimer);
       hudIdleTimer = setTimeout(() => {
         if (!drawer.classList.contains('open')) {
           hudControls.classList.add('idle');
         }
-      }, 3200);
+      }, 4000);
     }
 
-    slideshowContainer.addEventListener('click', wakeHud);
-    slideshowContainer.addEventListener('touchstart', wakeHud, { passive: true });
+    slideshowContainer.addEventListener('click', () => {
+      zenMode = !zenMode;
+      hudControls.classList.toggle('zen-hidden', zenMode);
+      if (!zenMode) wakeHud();
+    });
 
-    // --- Drawer Open / Close & Tabs ---
+    // --- Drawer Controls & Tabs ---
     function openDrawer() {
+      zenMode = false;
+      hudControls.classList.remove('zen-hidden', 'idle');
       drawer.classList.add('open');
       drawerBackdrop.classList.add('open');
-      hudControls.classList.remove('idle');
     }
 
     function closeDrawer() {
@@ -816,7 +968,10 @@
       wakeHud();
     }
 
-    document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+    document.getElementById('open-drawer-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDrawer();
+    });
     document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
     drawerBackdrop.addEventListener('click', closeDrawer);
 
@@ -829,21 +984,42 @@
             ? 'tab-btn flex-1 py-1.5 rounded-xl text-xs font-medium bg-white/20 text-white transition'
             : 'tab-btn flex-1 py-1.5 rounded-xl text-xs font-medium bg-white/5 text-white/65 hover:text-white transition';
         });
-        ['photos', 'music', 'glass'].forEach((id) => {
+        ['music', 'photos', 'glass'].forEach((id) => {
           document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
         });
       });
     });
 
-    // --- Controls Event Listeners ---
-    document.getElementById('card-play-btn').addEventListener('click', () => {
-      setPlayingState(!isPlaying);
+    // --- Photo Events ---
+    document.getElementById('photo-upload-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach((f) => customPhotos.push(URL.createObjectURL(f)));
+      settings.photoSource = 'custom';
+      saveSettings();
+      applySettingsToUI();
+      renderPhotoUI();
+      showSlide(0);
+      restartSlideTimer();
+      showToast(`Added ${files.length} photo${files.length === 1 ? '' : 's'}`);
     });
 
-    document.getElementById('quick-next-photo').addEventListener('click', () => {
-      nextPhoto();
+    document.getElementById('photo-source-select').addEventListener('change', (e) => {
+      settings.photoSource = e.target.value;
+      saveSettings();
+      renderPhotoUI();
+      showSlide(0);
       restartSlideTimer();
-      wakeHud();
+    });
+
+    document.getElementById('clear-custom-photos-btn').addEventListener('click', () => {
+      customPhotos = [];
+      settings.photoSource = 'builtin';
+      saveSettings();
+      applySettingsToUI();
+      renderPhotoUI();
+      showSlide(0);
+      showToast('Custom photos cleared');
     });
 
     document.getElementById('drawer-next-photo').addEventListener('click', () => {
@@ -851,110 +1027,111 @@
       restartSlideTimer();
     });
 
-    document.getElementById('photo-upload-input').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      const newUrls = files.map((f) => URL.createObjectURL(f));
-      // Replace defaults on first custom upload for instant personal gallery
-      if (photos === DEFAULT_PHOTOS || photos.every((p) => DEFAULT_PHOTOS.includes(p))) {
-        photos = [...newUrls];
-      } else {
-        photos = [...photos, ...newUrls];
-      }
-      renderPhotoThumbs();
-      showSlide(0);
-      restartSlideTimer();
-      showToast(`Added ${files.length} photo${files.length === 1 ? '' : 's'}`);
-    });
-
-    document.getElementById('reset-photos-btn').addEventListener('click', () => {
-      photos = [...DEFAULT_PHOTOS];
-      renderPhotoThumbs();
-      showSlide(0);
-      restartSlideTimer();
-      showToast('Default gallery restored');
-    });
-
-    document.getElementById('interval-select').addEventListener('change', (e) => {
-      slideIntervalMs = Number(e.target.value);
-      restartSlideTimer();
-    });
-
-    document.getElementById('shuffle-toggle').addEventListener('change', (e) => {
-      shuffleEnabled = e.target.checked;
-    });
-
-    document.getElementById('kenburns-toggle').addEventListener('change', (e) => {
-      slideshowContainer.classList.toggle('ken-burns', e.target.checked);
-    });
-
-    // Manual Track Controls
-    document.getElementById('manual-art-input').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        manualArtDataUrl = reader.result;
-        showToast('Cover art loaded');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('apply-manual-btn').addEventListener('click', () => {
-      const title = document.getElementById('manual-title').value.trim();
-      const artist = document.getElementById('manual-artist').value.trim();
-      setTrack({
-        title: title || cardTitle.textContent,
-        artist: artist || cardArtist.textContent,
-        art: manualArtDataUrl || cardArt.src
-      });
-      setPlayingState(true);
-      showToast('Now-playing card updated');
-    });
-
-    // Glass & Display Sliders
-    const root = document.documentElement;
-    function bindSlider(id, cssVar, valId, fmt) {
+    // --- Slider Binding ---
+    function bindSlider(id, key, valId, fmt, after) {
       const el = document.getElementById(id);
       const valEl = document.getElementById(valId);
       el.addEventListener('input', () => {
         const v = Number(el.value);
-        const formatted = fmt(v);
-        root.style.setProperty(cssVar, formatted.css);
-        valEl.textContent = formatted.label;
+        settings[key] = v;
+        valEl.textContent = fmt(v);
+        applySettingsToUI();
+        saveSettings();
+        if (after) after(v);
       });
     }
 
-    bindSlider('slider-blur', '--glass-blur', 'val-blur', (v) => ({ css: `${v}px`, label: `${v}px` }));
-    bindSlider('slider-tint', '--glass-tint', 'val-tint', (v) => ({ css: (v / 100).toFixed(2), label: `${v}%` }));
-    bindSlider('slider-radius', '--glass-radius', 'val-radius', (v) => ({ css: `${v}px`, label: `${v}px` }));
-    bindSlider('slider-scale', '--card-scale', 'val-scale', (v) => ({ css: (v / 100).toFixed(2), label: `${(v / 100).toFixed(2)}×` }));
-    bindSlider('slider-bright', '--photo-brightness', 'val-bright', (v) => ({ css: (v / 100).toFixed(2), label: `${v}%` }));
+    bindSlider('slider-blur', 'blur', 'val-blur', (v) => `${v}px`);
+    bindSlider('slider-tint', 'tint', 'val-tint', (v) => `${v}%`);
+    bindSlider('slider-radius', 'radius', 'val-radius', (v) => `${v}px`);
+    bindSlider('slider-scale', 'scale', 'val-scale', (v) => `${(v / 100).toFixed(2)}×`);
+    bindSlider('slider-bright', 'brightness', 'val-bright', (v) => `${v}%`);
+    bindSlider('slider-interval', 'intervalSec', 'val-interval', (v) => `${v}s`, () => restartSlideTimer());
 
+    document.getElementById('shuffle-toggle').addEventListener('change', (e) => {
+      settings.shuffle = e.target.checked;
+      saveSettings();
+    });
+    document.getElementById('kenburns-toggle').addEventListener('change', (e) => {
+      settings.kenBurns = e.target.checked;
+      applySettingsToUI();
+      saveSettings();
+    });
     document.getElementById('progress-toggle').addEventListener('change', (e) => {
-      cardProgressTrack.style.opacity = e.target.checked ? '1' : '0';
+      settings.showProgress = e.target.checked;
+      applySettingsToUI();
+      saveSettings();
     });
 
     document.getElementById('reset-glass-btn').addEventListener('click', () => {
-      const defaults = {
-        'slider-blur': 24,
-        'slider-tint': 14,
-        'slider-radius': 24,
-        'slider-scale': 100,
-        'slider-bright': 85
-      };
-      Object.entries(defaults).forEach(([id, val]) => {
-        const el = document.getElementById(id);
-        el.value = val;
-        el.dispatchEvent(new Event('input'));
-      });
-      document.getElementById('progress-toggle').checked = true;
-      cardProgressTrack.style.opacity = '1';
-      showToast('Glass defaults restored');
+      settings = { ...DEFAULT_SETTINGS };
+      saveSettings();
+      applySettingsToUI();
+      renderPhotoUI();
+      restartSlideTimer();
+      showToast('Defaults restored');
     });
 
-    // --- Spotify PKCE Personal Connect ---
-    async function generateCodeChallenge(verifier) {
+    // --- Screen Wake Lock ---
+    document.getElementById('wakelock-toggle').addEventListener('change', async (e) => {
+      if (e.target.checked) {
+        if ('wakeLock' in navigator) {
+          try {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            showToast('Screen will stay awake');
+          } catch (err) {
+            e.target.checked = false;
+            showToast('Wake Lock blocked by browser');
+          }
+        } else {
+          e.target.checked = false;
+          showToast('Wake Lock not supported on this device');
+        }
+      } else if (wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+        showToast('Wake Lock disabled');
+      }
+    });
+
+    // --- Manual Override ---
+    document.getElementById('apply-manual-btn').addEventListener('click', () => {
+      const title = document.getElementById('manual-title').value.trim() || 'Unknown';
+      const artist = document.getElementById('manual-artist').value.trim() || 'Nothing Playing';
+      const isPlaying = document.getElementById('manual-playing-toggle').checked;
+      manualOverrideActive = true;
+      updateCardContent({
+        title,
+        artist,
+        art: null,
+        isPlaying,
+        statusLabel: isPlaying ? 'Manual • Playing' : 'Manual • Paused',
+        isIdle: false,
+        progressPct: null
+      });
+      showToast('Manual track applied');
+    });
+
+    document.getElementById('clear-manual-btn').addEventListener('click', () => {
+      manualOverrideActive = false;
+      document.getElementById('manual-title').value = '';
+      document.getElementById('manual-artist').value = '';
+      setIdleCard();
+      if (spotifyPollTimer) pollSpotify();
+      showToast('Manual override cleared');
+    });
+
+    // --- Spotify PKCE + Auto-Refresh + Live Diagnostics ---
+    const getRedirectUri = () => window.location.origin + window.location.pathname;
+
+    function randomString(len) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (x) => chars[x % chars.length]).join('');
+    }
+
+    async function sha256Base64Url(verifier) {
       const data = new TextEncoder().encode(verifier);
       const digest = await crypto.subtle.digest('SHA-256', data);
       return btoa(String.fromCharCode(...new Uint8Array(digest)))
@@ -963,25 +1140,145 @@
         .replace(/=+$/, '');
     }
 
-    function randomString(len) {
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-      let out = '';
-      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
+    function saveTokens(data) {
+      if (data.access_token) localStorage.setItem(STORAGE_KEYS.token, data.access_token);
+      if (data.refresh_token) localStorage.setItem(STORAGE_KEYS.refreshToken, data.refresh_token);
+      if (data.expires_in) {
+        const exp = Date.now() + (data.expires_in - 60) * 1000;
+        localStorage.setItem(STORAGE_KEYS.expiry, String(exp));
+      }
     }
 
-    document.getElementById('connect-spotify-btn').addEventListener('click', async () => {
+    async function refreshSpotifyToken() {
+      const clientId = localStorage.getItem(STORAGE_KEYS.clientId);
+      const refreshToken = localStorage.getItem(STORAGE_KEYS.refreshToken);
+      if (!clientId || !refreshToken) return false;
+      try {
+        const res = await fetch('https://accounts.spotify.com/api/token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            client_id: clientId,
+            grant_type: 'refresh_token',
+            refresh_token: refreshToken
+          })
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        saveTokens(data);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function pollSpotify() {
+      if (manualOverrideActive) return;
+      let token = localStorage.getItem(STORAGE_KEYS.token);
+      if (!token) return;
+
+      const expiry = Number(localStorage.getItem(STORAGE_KEYS.expiry) || 0);
+      if (expiry && Date.now() > expiry) {
+        const refreshed = await refreshSpotifyToken();
+        if (!refreshed) {
+          setDiagnostic('Token expired and refresh failed. Please reconnect Spotify.', 'Reconnect', 'err');
+          setIdleCard();
+          return;
+        }
+        token = localStorage.getItem(STORAGE_KEYS.token);
+      }
+
+      try {
+        const res = await fetch('https://api.spotify.com/v1/me/player/currently-playing', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (res.status === 204) {
+          setDiagnostic('204 — No active track on Spotify. Start playing a song.', 'Idle (204)', 'warn');
+          setIdleCard();
+          return;
+        }
+
+        if (res.status === 401) {
+          const refreshed = await refreshSpotifyToken();
+          if (refreshed) return pollSpotify();
+          setDiagnostic('401 Unauthorized — Token invalid. Disconnect and reconnect.', 'Error 401', 'err');
+          setIdleCard();
+          return;
+        }
+
+        if (res.status === 403) {
+          setDiagnostic('403 Forbidden — Check User Management email whitelist in Spotify Dashboard.', 'Error 403', 'err');
+          setIdleCard();
+          return;
+        }
+
+        if (!res.ok) {
+          setDiagnostic(`HTTP ${res.status} — Spotify returned an unexpected error.`, `Error ${res.status}`, 'err');
+          return;
+        }
+
+        const data = await res.json();
+        if (!data || !data.item) {
+          setDiagnostic('200 OK — Connected, but no playable track item returned.', 'Idle', 'warn');
+          setIdleCard();
+          return;
+        }
+
+        const art = data.item.album?.images?.[0]?.url || null;
+        const pct = data.item.duration_ms > 0 ? (data.progress_ms / data.item.duration_ms) * 100 : null;
+        const playing = Boolean(data.is_playing);
+
+        updateCardContent({
+          title: data.item.name,
+          artist: data.item.artists.map((a) => a.name).join(', '),
+          art,
+          isPlaying: playing,
+          statusLabel: playing ? 'Playing' : 'Paused',
+          isIdle: false,
+          progressPct: pct
+        });
+
+        setDiagnostic(`200 OK — Synced "${data.item.name}" (${playing ? 'Playing' : 'Paused'})`, 'Connected', 'ok');
+      } catch (err) {
+        setDiagnostic(`Network error: ${err.message || 'Could not reach Spotify'}`, 'Offline', 'err');
+      }
+    }
+
+    function startPolling() {
+      if (spotifyPollTimer) clearInterval(spotifyPollTimer);
+      connectedActions.classList.remove('hidden');
+      connectBtn.classList.add('hidden');
+      pollSpotify();
+      spotifyPollTimer = setInterval(pollSpotify, 3000);
+    }
+
+    function disconnectSpotify() {
+      if (spotifyPollTimer) clearInterval(spotifyPollTimer);
+      spotifyPollTimer = null;
+      localStorage.removeItem(STORAGE_KEYS.token);
+      localStorage.removeItem(STORAGE_KEYS.refreshToken);
+      localStorage.removeItem(STORAGE_KEYS.expiry);
+      connectedActions.classList.add('hidden');
+      connectBtn.classList.remove('hidden');
+      setDiagnostic('Disconnected from Spotify.', 'Disconnected', 'neutral');
+      if (!manualOverrideActive) setIdleCard();
+      showToast('Spotify disconnected');
+    }
+
+    connectBtn.addEventListener('click', async () => {
       const clientId = document.getElementById('spotify-client-id').value.trim();
       if (!clientId) {
-        showToast('Enter your Spotify Client ID first');
+        setDiagnostic('Please paste your Spotify Client ID first.', 'Missing ID', 'warn');
+        showToast('Enter your Spotify Client ID');
         return;
       }
       try {
         const verifier = randomString(64);
-        const challenge = await generateCodeChallenge(verifier);
-        const redirectUri = window.location.origin + window.location.pathname;
-        localStorage.setItem('glassdeck_spotify_verifier', verifier);
-        localStorage.setItem('glassdeck_spotify_client_id', clientId);
+        const challenge = await sha256Base64Url(verifier);
+        const redirectUri = getRedirectUri();
+        localStorage.setItem(STORAGE_KEYS.verifier, verifier);
+        localStorage.setItem(STORAGE_KEYS.clientId, clientId);
 
         const params = new URLSearchParams({
           client_id: clientId,
@@ -993,93 +1290,74 @@
         });
         window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
       } catch (err) {
-        showToast('Spotify auth requires HTTPS / hosted URL');
+        setDiagnostic(`Auth error: ${err.message}`, 'Error', 'err');
       }
     });
 
-    document.getElementById('disconnect-spotify-btn').addEventListener('click', () => {
-      localStorage.removeItem('glassdeck_spotify_token');
-      if (spotifyPollTimer) clearInterval(spotifyPollTimer);
-      spotifyPollTimer = null;
-      document.getElementById('spotify-status').textContent = 'Not linked';
-      document.getElementById('disconnect-spotify-btn').classList.add('hidden');
-      showToast('Spotify disconnected');
+    document.getElementById('refresh-spotify-btn').addEventListener('click', () => {
+      pollSpotify();
+      showToast('Refreshing Spotify…');
     });
 
-    async function pollSpotify(token) {
-      try {
-        const res = await fetch('https://api.spotify.com/v1/me/player/currently-playing', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (res.status === 204 || !res.ok) return;
-        const data = await res.json();
-        if (data && data.item) {
-          const art = data.item.album?.images?.[0]?.url;
-          setTrack({
-            title: data.item.name,
-            artist: data.item.artists.map((a) => a.name).join(', '),
-            art
-          });
-          setPlayingState(Boolean(data.is_playing));
-          if (data.item.duration_ms > 0) {
-            progressPct = (data.progress_ms / data.item.duration_ms) * 100;
-            cardProgressFill.style.width = `${progressPct.toFixed(1)}%`;
-          }
-        }
-      } catch (err) {
-        // Silent retry on next poll
-      }
-    }
+    document.getElementById('disconnect-spotify-btn').addEventListener('click', disconnectSpotify);
 
     async function handleSpotifyCallback() {
-      const savedClientId = localStorage.getItem('glassdeck_spotify_client_id');
-      if (savedClientId) {
-        document.getElementById('spotify-client-id').value = savedClientId;
+      document.getElementById('spotify-redirect-uri').value = getRedirectUri();
+      const savedId = localStorage.getItem(STORAGE_KEYS.clientId);
+      if (savedId) document.getElementById('spotify-client-id').value = savedId;
+
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const error = params.get('error');
+      const verifier = localStorage.getItem(STORAGE_KEYS.verifier);
+
+      if (error) {
+        setDiagnostic(`Spotify auth denied: ${error}`, 'Auth Error', 'err');
+        window.history.replaceState({}, document.title, window.location.pathname);
+        return;
       }
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const code = urlParams.get('code');
-      const verifier = localStorage.getItem('glassdeck_spotify_verifier');
-
-      if (code && verifier && savedClientId) {
+      if (code && verifier && savedId) {
+        setDiagnostic('Exchanging authorization code…', 'Linking…', 'warn');
         try {
-          const redirectUri = window.location.origin + window.location.pathname;
           const res = await fetch('https://accounts.spotify.com/api/token', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: new URLSearchParams({
-              client_id: savedClientId,
+              client_id: savedId,
               grant_type: 'authorization_code',
               code,
-              redirect_uri: redirectUri,
+              redirect_uri: getRedirectUri(),
               code_verifier: verifier
             })
           });
           const data = await res.json();
+          window.history.replaceState({}, document.title, window.location.pathname);
           if (data.access_token) {
-            localStorage.setItem('glassdeck_spotify_token', data.access_token);
-            window.history.replaceState({}, document.title, window.location.pathname);
+            saveTokens(data);
+            setDiagnostic('Linked! Checking active playback…', 'Connected', 'ok');
+          } else {
+            setDiagnostic(`Token exchange failed: ${data.error_description || data.error || res.status}`, 'Error', 'err');
+            return;
           }
         } catch (err) {
-          // Ignore if blocked in preview
+          setDiagnostic(`Token exchange error: ${err.message}`, 'Error', 'err');
+          return;
         }
       }
 
-      const token = localStorage.getItem('glassdeck_spotify_token');
-      if (token) {
-        document.getElementById('spotify-status').textContent = 'Connected';
-        document.getElementById('disconnect-spotify-btn').classList.remove('hidden');
-        pollSpotify(token);
-        spotifyPollTimer = setInterval(() => pollSpotify(token), 4000);
+      if (localStorage.getItem(STORAGE_KEYS.token)) {
+        startPolling();
       }
     }
 
     // --- Boot ---
     function init() {
-      slideA.src = DEFAULT_PHOTOS[0];
-      setTrack(PRESET_TRACKS[0]);
-      renderPhotoThumbs();
-      renderPresetTracks();
+      loadSettings();
+      applySettingsToUI();
+      setIdleCard();
+      slideA.src = BUILTIN_PHOTOS[0];
+      renderPhotoUI();
       restartSlideTimer();
       handleSpotifyCallback();
       wakeHud();
